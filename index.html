@@ -313,7 +313,7 @@
         <p>A store app behind the AWS Load Balancer Controller, with Ingress, Service and Deployment manifests broken on purpose. No ALB, 503s, failing HTTPS.</p>
         <p><b style="color:var(--text)">Result:</b> all 8 faults found from logs, events and APIs, HTTPS verified end to end, every resource torn down to keep cost at zero.</p>
                 <div class="tags"><span class="tag">EKS</span><span class="tag">ALB Controller</span><span class="tag">ACM</span><span class="tag b">eksctl</span><span class="tag b">kubectl</span></div>
-        <a class="more" href="https://github.com/maxyana84-lab/eks-ingress-debug-exercise" target="_blank" rel="noopener">→ full write-up and manifests on GitHub</a>
+        <a class="more" href="eks-case/">→ read the full incident report</a> &nbsp; <a class="more" href="https://github.com/maxyana84-lab/eks-ingress-debug-exercise" target="_blank" rel="noopener">→ manifests on GitHub</a>
       </div>
       <details class="d big"><summary>Walk through the 4 steps</summary>
       <ol class="steps">
@@ -375,8 +375,8 @@
       <div class="card">
         <h3>This website</h3>
         <p class="tl-line">GitHub Pages on my own domain, HTTPS</p>
-        <details class="d"><summary>details</summary><p>Static HTML served by GitHub Pages on my own domain, with HTTPS enforced and DNS at Namecheap. It first ran on AWS (S3 + CloudFront + Route 53, all Terraform, deployed from GitHub Actions over OIDC) and I moved it when the AWS free period ended — the running cost is now zero.</p></details>
-        <div class="foot"><div class="tags"><span class="tag">GitHub Pages</span><span class="tag">Custom domain</span><span class="tag">HTTPS</span><span class="tag b">Terraform (before)</span></div>
+        <details class="d"><summary>details</summary><p>Static HTML served by GitHub Pages on my own domain, with HTTPS enforced and DNS at Namecheap. It first ran on AWS (S3 + CloudFront + Route 53, all Terraform, deployed from GitHub Actions over OIDC). A static site doesn't need a CDN and a paid DNS zone, so I moved it to GitHub Pages: same domain, same HTTPS, zero running cost. A GitHub Actions pipeline checks links, stamps the live commit into the footer and smoke-tests every deploy.</p></details>
+        <div class="foot"><div class="tags"><span class="tag">GitHub Pages</span><span class="tag">Custom domain</span><span class="tag">HTTPS</span><span class="tag b">GitHub Actions</span></div>
         <a class="more" href="#pipeline">→ how it's deployed</a></div>
       </div>
     </div>
@@ -433,14 +433,17 @@
   <div class="wrap">
     <h2>how this site is deployed</h2>
     <p class="sub">Every change is a git push — no manual uploads, no servers to patch.</p>
-<details class="d big"><summary>git push → GitHub Pages → custom domain</summary>
+<details class="d big"><summary>git push → GitHub Actions → GitHub Pages</summary>
 <div class="how"><span class="k">git push</span> main
-  └─ <span class="v">GitHub Pages</span>  (builds and publishes from the main branch)
-       └─ custom domain via the CNAME file, HTTPS enforced
+  └─ <span class="v">GitHub Actions</span>
+       ├─ check every internal link (build fails on a broken anchor)
+       ├─ stamp the commit SHA and date into the footer
+       ├─ deploy to <span class="v">GitHub Pages</span> (custom domain via CNAME, HTTPS enforced)
+       └─ smoke test: curl https://maxshefter-lab.online
 
 <span class="k">visitor</span> → <span class="v">DNS</span> (Namecheap: 4 A records + www CNAME) → <span class="v">GitHub Pages</span> (TLS certificate, HTTP→HTTPS)
 
-<span class="k">hosting</span>: free · <span class="k">before</span>: S3 + CloudFront + Route 53 via Terraform, moved when the AWS free period ended</div>
+<span class="k">cost</span>: $0/month · <span class="k">v1</span>: S3 + CloudFront + Route 53 in Terraform, retired because a static page doesn't need them</div>
 </details>
   </div>
 </section>

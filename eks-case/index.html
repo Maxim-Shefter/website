@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EKS Ingress Incident Report — Maxim Shefter</title>
+<meta name="description" content="Incident report: eight faults in an EKS Ingress behind the AWS Load Balancer Controller, diagnosed with kubectl and the AWS CLI, fixed and verified over HTTPS.">
+<link rel="canonical" href="https://maxshefter-lab.online/eks-case/">
+<meta name="theme-color" content="#0b0f14">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://maxshefter-lab.online/eks-case/">
+<meta property="og:title" content="EKS Ingress Incident Report — 8 faults found and fixed">
+<meta property="og:description" content="Broken Ingress, Services and annotations behind the AWS Load Balancer Controller: symptoms, diagnosis, fixes and safeguards.">
+<meta property="og:image" content="https://maxshefter-lab.online/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d1117'/%3E%3Ctext x='5' y='22' font-family='monospace' font-size='16' fill='%2334d399'%3E%3E_%3C/text%3E%3C/svg%3E">
+<style>
+  /*
+    VOICE   a printed incident report: factual, ordered, nothing decorative
+    IDEA    the page reads like a postmortem filed after the fix
+    PICTURE the 8-fault table, grouped by what each fault broke
+    COLOUR  same console palette as the home page; red/amber/blue mark fault classes
+    TYPE    system sans for prose, mono for commands, values and labels
+  */
+  :root{
+    --bg:#0b0f14; --bg2:#0e141b; --panel:#11171f; --line:#1f2a36; --text:#d7dee8; --muted:#8b98a9;
+    --accent:#34d399; --accent2:#60a5fa; --warn:#fbbf24; --bad:#f87171;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Code", Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#f6f7f9; --bg2:#eef1f4; --panel:#ffffff; --line:#dde3ea; --text:#121820; --muted:#566273;
+           --accent:#0f9d6b; --accent2:#1d5fd1; --warn:#b7791f; --bad:#d64545; }
+  }
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  body{background:var(--bg);color:var(--text);font:16px/1.6 var(--sans);overflow-x:clip}
+  a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+  nav{border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:56px;gap:16px}
+  .logo{font-family:var(--mono);color:var(--accent);font-weight:700}
+  .logo span{color:var(--muted);font-weight:400}
+  nav a.back{font:.9rem var(--mono);min-height:44px;display:inline-flex;align-items:center}
+  header{padding:48px 0 32px}
+  .kicker{font:.85rem var(--mono);color:var(--muted)}
+  h1{font-size:clamp(1.9rem,4.6vw,2.8rem);line-height:1.1;letter-spacing:-.02em;margin:10px 0 14px;text-wrap:balance}
+  .lead{color:var(--muted);font-size:1.06rem;max-width:68ch}
+  .meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:26px}
+  .meta div{background:var(--panel);padding:14px 16px}
+  .meta b{display:block;font-size:1.25rem}
+  .meta span{font-size:.84rem;color:var(--muted)}
+  section{padding:36px 0;border-top:1px solid var(--line)}
+  h2{font:600 1rem var(--mono);color:var(--accent);margin-bottom:14px}
+  h2::before{content:"## ";color:var(--muted)}
+  p{max-width:70ch} p+p{margin-top:10px}
+  ul.plain{list-style:none;display:grid;gap:6px}
+  ul.plain li{padding-left:18px;position:relative}
+  ul.plain li::before{content:"–";position:absolute;left:0;color:var(--muted)}
+  code{font:.88em var(--mono);background:var(--bg2);border:1px solid var(--line);padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
+  .callout{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:10px;padding:16px 18px;margin-top:14px}
+  .callout b{color:var(--warn);font-family:var(--mono);font-size:.85rem;display:block;margin-bottom:4px}
+  .group{margin-top:22px}
+  .group h3{font-size:1rem;display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .group h3 i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+  .group h3 small{font:.8rem var(--mono);color:var(--muted);font-weight:400}
+  .bug{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:4px 12px}
+  .bug+.bug{margin-top:10px}
+  .bug .n{font:700 1.1rem var(--mono);color:var(--c);grid-row:span 4}
+  .bug .t{font-weight:600}
+  .bug dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 10px;font-size:.93rem}
+  .bug dt{color:var(--muted);font:.8rem/1.9 var(--mono)}
+  pre{font:.86rem/1.55 var(--mono);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto;color:var(--text)}
+  pre .c{color:var(--muted)} pre .ok{color:var(--accent)}
+  ol.safe{list-style:none;counter-reset:s;display:grid;gap:10px}
+  ol.safe li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px 12px 48px;position:relative}
+  ol.safe li::before{content:counter(s);position:absolute;left:16px;top:12px;font:700 .95rem var(--mono);color:var(--accent)}
+  .files{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+  .files a{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.92rem;display:block}
+  .files a code{background:none;border:0;padding:0}
+  .files a span{display:block;color:var(--muted);font-size:.84rem}
+  footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--muted);font:.82rem var(--mono)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  @media (max-width:640px){
+    .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .bug dl{grid-template-columns:1fr} .bug dt{line-height:1.4;margin-top:4px}
+    header{padding:32px 0 24px}
+  }
+  @media print{ body{background:#fff;color:#000} nav,footer{display:none} section{break-inside:avoid} }
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="/">maxshefter<span>-lab</span></a>
+    <a class="back" href="/#case">← back to portfolio</a>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">incident report · EKS · AWS Load Balancer Controller</div>
+    <h1>Eight faults in one EKS Ingress: diagnosed, fixed and verified over HTTPS</h1>
+    <p class="lead">I deployed deliberately broken Ingress, Service and Deployment manifests behind the AWS Load Balancer Controller on a real EKS cluster, worked from symptoms to root cause using only <code>kubectl</code> and the AWS CLI, then fixed every fault and verified end-to-end traffic.</p>
+    <div class="meta">
+      <div><b>8 + 1</b><span>faults found (+1 infra)</span></div>
+      <div><b>3</b><span>fault classes</span></div>
+      <div><b>HTTP 301 → 200</b><span>redirect + TLS verified</span></div>
+      <div><b>$0</b><span>left running after teardown</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section>
+  <div class="wrap">
+    <h2>environment</h2>
+    <ul class="plain">
+      <li>EKS cluster <code>alb-lab</code> in <code>eu-north-1</code>, created with <code>eksctl</code> from <code>cluster.yaml</code></li>
+      <li>2 × <code>t3.small</code> managed nodes</li>
+      <li>AWS Load Balancer Controller (Helm) provisioning an internet-facing ALB</li>
+      <li><code>store</code> namespace: <code>store-api</code> (http-echo) and <code>store-frontend</code> (nginx), each a Deployment + Service, routed by one Ingress</li>
+    </ul>
+    <div class="callout">
+      <b>fault 0 · infrastructure, not part of the exercise</b>
+      <code>t3.medium</code> nodes never launched; the node group sat at 0/2 with no obvious error. <code>aws autoscaling describe-scaling-activities</code> on the node group's ASG showed <code>InvalidParameterCombination: The specified instance type is not eligible for Free Tier</code>. Fixed by switching to <code>t3.small</code>, which is eligible on this account and still leaves headroom for the control-plane add-ons.
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>the 8 faults</h2>
+    <p>Grouped by what each fault actually broke. Each card shows the symptom I saw, the command that confirmed it, and the fix.</p>
+
+    <div class="group" style="--c:var(--bad)">
+      <h3><i></i>Annotations that break the controller <small>faults 2, 3, 4, 5</small></h3>
+      <div class="bug"><div class="n">3</div><div class="t"><code>listen-ports</code> value not quoted as a YAML string</div>
+        <dl><dt>symptom</dt><dd><code>kubectl apply</code> fails client-side: <code>json: cannot unmarshal … annotations of type string</code></dd>
+        <dt>found with</dt><dd><code>kubectl apply -f broken-ingress.yaml</code>, before the request reaches the API</dd>
+        <dt>fix</dt><dd>Quoted: <code>'[{"HTTP": 80}, {"HTTPS": 443}]'</code></dd></dl></div>
+      <div class="bug"><div class="n">5</div><div class="t"><code>ssl-redirect: 443</code> not quoted</div>
+        <dl><dt>symptom</dt><dd>Same client-side decode error as fault 3</dd>
+        <dt>found with</dt><dd>The <code>kubectl apply</code> error</dd>
+        <dt>fix</dt><dd>Quoted: <code>'443'</code></dd></dl></div>
+      <div class="bug"><div class="n">2</div><div class="t"><code>scheme: public</code> is not a valid value</div>
+        <dl><dt>symptom</dt><dd>Controller rejects or ignores the value</dd>
+        <dt>found with</dt><dd><code>kubectl describe ingress</code> events</dd>
+        <dt>fix</dt><dd><code>internet-facing</code></dd></dl></div>
+      <div class="bug"><div class="n">4</div><div class="t"><code>certificate-arn: pending</code> is not a real ARN</div>
+        <dl><dt>symptom</dt><dd>Controller event <code>FailedBuildModel: no certificate found for host</code></dd>
+        <dt>found with</dt><dd><code>kubectl describe ingress</code> → Events</dd>
+        <dt>fix</dt><dd>Generated a self-signed certificate, imported it with <code>aws acm import-certificate</code>, used the real ARN</dd></dl></div>
+    </div>
+
+    <div class="group" style="--c:var(--warn)">
+      <h3><i></i>Ingress the controller never adopts <small>faults 1, 6</small></h3>
+      <div class="bug"><div class="n">6</div><div class="t"><code>ingressClassName: aws</code> — no such IngressClass</div>
+        <dl><dt>symptom</dt><dd>The controller never picks up the Ingress</dd>
+        <dt>found with</dt><dd><code>kubectl get ingressclass</code></dd>
+        <dt>fix</dt><dd><code>alb</code></dd></dl></div>
+      <div class="bug"><div class="n">1</div><div class="t">Legacy <code>kubernetes.io/ingress.class: nginx</code> next to ALB annotations</div>
+        <dl><dt>symptom</dt><dd>Ambiguous ownership of the Ingress</dd>
+        <dt>found with</dt><dd><code>kubectl get ingressclass</code>, <code>kubectl get ingress -o yaml</code></dd>
+        <dt>fix</dt><dd>Removed the annotation</dd></dl></div>
+    </div>
+
+    <div class="group" style="--c:var(--accent2)">
+      <h3><i></i>Service wiring that silently drops traffic <small>faults 7, 8</small></h3>
+      <div class="bug"><div class="n">7</div><div class="t">Selector <code>environment: staging</code> vs pod label <code>environment: production</code></div>
+        <dl><dt>symptom</dt><dd><code>kubectl get endpoints</code> shows <code>store-api</code> with <code>&lt;none&gt;</code> despite 2/2 healthy pods</dd>
+        <dt>found with</dt><dd><code>kubectl get pods --show-labels</code>, <code>kubectl get svc -o jsonpath='{.spec.selector}'</code></dd>
+        <dt>fix</dt><dd>Patched the selector to <code>environment: production</code></dd></dl></div>
+      <div class="bug"><div class="n">8</div><div class="t"><code>type: NodePort</code> while the Ingress uses <code>target-type: ip</code></div>
+        <dl><dt>symptom</dt><dd>Inconsistent traffic model: the ALB sends straight to pod IPs and bypasses the NodePort</dd>
+        <dt>found with</dt><dd>Annotation review</dd>
+        <dt>fix</dt><dd><code>type: ClusterIP</code></dd></dl></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>verification</h2>
+<pre><span class="c">$ curl -v http://&lt;alb-dns&gt;/ -H "Host: store.example.com"</span>
+&lt; HTTP/1.1 <span class="ok">301 Moved Permanently</span>
+&lt; Location: https://store.example.com:443/
+
+<span class="c">$ curl -vk https://&lt;alb-dns&gt;/ -H "Host: store.example.com"</span>
+&lt; HTTP/2 <span class="ok">200</span>
+&lt;title&gt;Welcome to nginx!&lt;/title&gt;</pre>
+    <p style="margin-top:12px">HTTP redirects to HTTPS as designed, and HTTPS serves the frontend through a verified TLS handshake against the ACM-imported certificate.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>root cause</h2>
+    <p>One batch of Ingress and Service manifests carried eight defects in three classes: invalid or unquoted ALB annotation values that stopped the controller's model-building step entirely; an incorrect <code>ingressClassName</code> that would have kept the controller from ever adopting the resource; and a Service/Deployment label mismatch that silently left the Service with no endpoints, independent of every ALB issue.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>safeguards I would add</h2>
+    <ol class="safe">
+      <li>CI validation (<code>kubeconform</code> / OPA) that rejects unquoted ALB annotations and unknown <code>ingressClassName</code> values before merge.</li>
+      <li>A pre-merge check that diffs each Service <code>selector</code> against the labels of its Deployment's pods.</li>
+      <li>A second reviewer for Ingress and Service changes in production namespaces.</li>
+      <li>A staging smoke test (<code>curl</code> plus a TLS handshake check) gating the deploy pipeline.</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>files</h2>
+    <div class="files">
+      <a href="https://github.com/maxyana84-lab/eks-ingress-debug-exercise/blob/main/cluster.yaml" target="_blank" rel="noopener"><code>cluster.yaml</code><span>eksctl cluster config</span></a>
+      <a href="https://github.com/maxyana84-lab/eks-ingress-debug-exercise/blob/main/broken-ingress.yaml" target="_blank" rel="noopener"><code>broken-ingress.yaml</code><span>Ingress as given, faults intact</span></a>
+      <a href="https://github.com/maxyana84-lab/eks-ingress-debug-exercise/blob/main/broken-services.yaml" target="_blank" rel="noopener"><code>broken-services.yaml</code><span>Services as given</span></a>
+      <a href="https://github.com/maxyana84-lab/eks-ingress-debug-exercise/blob/main/broken-deployments.yaml" target="_blank" rel="noopener"><code>broken-deployments.yaml</code><span>Deployments as given</span></a>
+      <a href="https://github.com/maxyana84-lab/eks-ingress-debug-exercise/blob/main/fixed-ingress.yaml" target="_blank" rel="noopener"><code>fixed-ingress.yaml</code><span>Corrected Ingress</span></a>
+      <a href="https://github.com/maxyana84-lab/eks-ingress-debug-exercise" target="_blank" rel="noopener"><code>repository</code><span>Service fixes applied with <code>kubectl patch</code>, documented in the README</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Maxim Shefter · <a href="/">maxshefter-lab.online</a></span>
+    <span>all AWS resources deleted after the exercise</span>
+  </div>
+</footer>
+</body>
+</html>

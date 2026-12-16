@@ -14,6 +14,7 @@
 <meta property="og:image" content="https://maxshefter-lab.online/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Maxim Shefter, DevOps &amp; Cloud Engineer: AWS, Terraform, Kubernetes, CI/CD">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d1117'/%3E%3Ctext x='5' y='22' font-family='monospace' font-size='16' fill='%2334d399'%3E%3E_%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">
@@ -22,6 +23,7 @@
   "@type": "Person",
   "name": "Maxim Shefter",
   "jobTitle": "DevOps & Cloud Engineer",
+  "worksFor": { "@type": "Organization", "name": "H. Balamuth Ltd." },
   "url": "https://maxshefter-lab.online/",
   "image": "https://maxshefter-lab.online/photo.jpg",
   "address": { "@type": "PostalAddress", "addressCountry": "IL" },
@@ -51,7 +53,7 @@
   @media (prefers-color-scheme: light){
     :root{
       --bg:#f6f7f9; --bg2:#eef1f4; --panel:#ffffff; --line:#dde3ea; --text:#121820; --muted:#566273;
-      --accent:#0f9d6b; --accent-ink:#ffffff; --accent2:#1d5fd1; --warn:#b7791f; --bad:#d64545;
+      --accent:#047857; --accent-ink:#ffffff; --accent2:#1d5fd1; --warn:#8a5a0b; --bad:#c53030;
       --tag-bg:#e7f6ef; --tag-line:#c4e9d8; --tag2-bg:#e8f0fd; --tag2-line:#c7d8f7; --dot:#e2e7ed;
     }
   }
@@ -98,7 +100,8 @@
           background:linear-gradient(135deg,var(--tag-bg),var(--tag2-bg));display:grid;place-items:center;
           font:700 2.4rem var(--mono);color:var(--accent)}
   .avatar img{width:100%;height:100%;object-fit:cover;display:block}
-  .avatar img+span{display:none}
+  .avatar picture{display:contents}
+  .avatar picture+span{display:none}
   .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
   .btn{font:.9rem var(--mono);padding:11px 18px;border-radius:8px;border:1px solid var(--line);color:var(--text);background:var(--bg2);min-height:44px;display:inline-flex;align-items:center}
   .btn:hover{border-color:var(--accent);text-decoration:none}
@@ -115,7 +118,7 @@
   h2{font:600 1rem var(--mono);color:var(--accent);margin-bottom:8px}
   h2::before{content:"## ";color:var(--muted)}
   .sub{color:var(--muted);max-width:640px;margin-bottom:26px}
-  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
   .card:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));transform:translateY(-2px)}
   .card h3{font-size:1.04rem;margin-bottom:6px}
@@ -195,6 +198,7 @@
     nav ul li:last-child{position:sticky;right:0;margin-left:auto;padding-left:14px;
       background:linear-gradient(90deg,transparent,var(--bg) 12px)}
     nav ul a.nav-cta{margin-left:0}
+    nav ul li.nav-opt{display:none}
     details.d>summary{min-height:44px}
     .labs a{display:inline-flex;align-items:center;min-height:44px}
     .more{display:inline-flex;align-items:center;min-height:44px}
@@ -222,6 +226,16 @@
   .principles h3{margin-bottom:6px}
   .job h3{margin-bottom:2px}
   .tl-line{color:var(--muted);font-size:.94rem}
+  ul.pts{list-style:none;display:grid;gap:8px;margin-top:6px;max-width:760px}
+  ul.pts li{position:relative;padding-left:18px;color:var(--muted);font-size:.94rem}
+  ul.pts li::before{content:"";position:absolute;left:3px;top:.68em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  ul.pts b{color:var(--text);font-weight:600}
+  .facts a{display:block;background:var(--panel);padding:16px 20px;color:inherit;transition:background .2s}
+  .facts a:hover{background:var(--bg2);text-decoration:none}
+  .facts a:hover b{color:var(--accent)}
+  .facts a span::after{content:"\00a0\2192";color:var(--accent2)}
+  .card .proof{margin-top:10px}
+  .case-intro .cta{margin-top:18px}
 </style>
 </head>
 <body>
@@ -234,7 +248,7 @@
       <li><a href="#experience">experience</a></li>
       <li><a href="#case">case study</a></li>
       <li><a href="#projects">projects</a></li>
-      <li><a href="#principles">how I work</a></li>
+      <li class="nav-opt"><a href="#principles">how I work</a></li>
       <li><a href="#contact" class="nav-cta">contact</a></li>
     </ul>
   </div>
@@ -251,12 +265,12 @@
             <div class="prompt"><span class="p">max@lab:~$</span> whoami</div>
             <h1>Maxim Shefter</h1>
             <div class="role">DevOps &amp; Cloud Engineer</div>
-            <p class="lead"><b>10+ years keeping production running</b> — incl. ~100 self-service kiosks end to end at Balamuth. Now building infrastructure as code.</p>
+            <p class="lead"><b>10+ years keeping production running</b> — most recently a nationwide fleet of ~100 self-service kiosks at H.&nbsp;Balamuth. Now I build infrastructure as code with AWS, Terraform, Kubernetes and CI/CD.</p>
           </div>
-          <div class="avatar"><img src="photo.jpg" alt="Portrait of Maxim Shefter" width="168" height="168" onerror="this.remove()"><span>MS</span></div>
+          <div class="avatar"><picture><source srcset="photo-336.webp" type="image/webp"><img src="photo.jpg" alt="Portrait of Maxim Shefter" width="168" height="168" onerror="this.parentNode.remove()"></picture><span>MS</span></div>
         </div>
         <div class="cta">
-          <a class="btn primary" href="#case">Read the case study</a>
+          <a class="btn primary" href="eks-case/">Read the case study</a>
           <a class="btn" href="https://github.com/maxyana84-lab" target="_blank" rel="noopener">GitHub</a>
           <a class="btn" href="https://www.linkedin.com/in/maxim-shefter/" target="_blank" rel="noopener">LinkedIn</a>
           <a class="btn" id="cv" href="mailto:maxyana84@gmail.com?subject=CV%20request%20%E2%80%94%20Maxim%20Shefter">Request CV</a>
@@ -264,10 +278,10 @@
         <div class="prompt typed" aria-hidden="true"><span class="p">max@lab:~$</span> <span id="cmd"></span><span class="cursor"></span></div>
       </div>
       <div class="facts">
-        <div><b>10+ yrs</b><span>production &amp; IT operations</span></div>
-        <div><b>AWS</b><span>VPC, EC2, EKS, RDS, ALB, S3</span></div>
-        <div><b>100% IaC</b><span>Terraform, eksctl, Ansible</span></div>
-        <div><b>30 repos</b><span>public labs &amp; projects on GitHub</span></div>
+        <a href="#experience"><b>10+ yrs</b><span>production &amp; IT operations</span></a>
+        <a href="#experience"><b>~100 kiosks</b><span>owned in production at Balamuth</span></a>
+        <a href="eks-case/"><b>8 / 8</b><span>EKS faults fixed live</span></a>
+        <a href="https://maxyana84-lab.github.io/helm-kubernetes-demo/" target="_blank" rel="noopener"><b>0 failed</b><span>requests in Helm releases</span></a>
       </div>
     </div>
   </div>
@@ -282,19 +296,20 @@
       <div class="job">
         <div class="when">2018 — present</div>
         <h3>Technical Support &amp; Project Manager · H. Balamuth Ltd</h3>
-        <p class="tl-line">Owned a fleet of ~100 self-service kiosks nationwide end to end; 15–20 SLA tickets a day.</p>
-        <details class="d"><summary>details</summary><p>Resolve 15–20 ServiceNow tickets a day within SLA for critical customer hardware (ATMs, check scanners), working with developers on recurring issues. Owned end to end a fleet of ~100 self-service gift-card kiosks deployed nationwide at Shufersal, Be Pharm, Elbit and Rafael: rolled out content and configuration changes directly in SQL Server and investigated discrepancies in the automated daily sales feed (SFTP), fixing the data or escalating to developers.</p></details>
+        <ul class="pts">
+          <li>Owned end to end a nationwide fleet of <b>~100 self-service gift-card kiosks</b> at Shufersal, Be Pharm, Elbit and Rafael: rolled out content and configuration changes directly in SQL Server and investigated discrepancies in the automated daily sales feed (SFTP), fixing the data or escalating to developers.</li>
+          <li>Resolve <b>15–20 ServiceNow tickets a day within SLA</b> for critical banking hardware — ATMs, night safes and digital safes for Bank Leumi and Bank Discount, check scanners for the Israel Tax Authority and municipalities — working with developers on recurring issues.</li>
+        </ul>
       </div>
       <div class="job">
         <div class="when">2007 — 2017</div>
         <h3>System Integration Team Lead · Tel-Ad Electronics</h3>
-        <p class="tl-line">Led 5 integrators building and testing IBM XIV / Storwize enterprise storage.</p>
-        <details class="d"><summary>details</summary><p>Led a team of 5 integrators building and testing IBM XIV / Storwize enterprise storage systems. Onboarded and trained new integrators — machines, test plans, mentoring and result reviews. Diagnosed recurring failures through log analysis and escalated to R&amp;D engineering teams in the US.</p></details>
+        <p>Led a team of 5 integrators building and testing IBM XIV / Storwize enterprise storage; trained new hires and escalated recurring failures, found through log analysis, to R&amp;D in the US.</p>
       </div>
       <div class="job">
         <div class="when">2005 — 2007</div>
         <h3>Network Manager · Avni Institute &nbsp;·&nbsp; Technical Support · HOT</h3>
-        <details class="d"><summary>details</summary><p>Administered hybrid server farms and Active Directory; before that, ISP connectivity and network troubleshooting.</p></details>
+        <p>Hybrid server farms and Active Directory; earlier, ISP connectivity and network troubleshooting.</p>
       </div>
     </div>
     <div class="extras">
@@ -313,20 +328,9 @@
         <p>A store app behind the AWS Load Balancer Controller, with Ingress, Service and Deployment manifests broken on purpose. No ALB, 503s, failing HTTPS.</p>
         <p><b style="color:var(--text)">Result:</b> all 8 faults found from logs, events and APIs, HTTPS verified end to end, every resource torn down to keep cost at zero.</p>
                 <div class="tags"><span class="tag">EKS</span><span class="tag">ALB Controller</span><span class="tag">ACM</span><span class="tag b">eksctl</span><span class="tag b">kubectl</span></div>
-        <a class="more" href="eks-case/">→ read the full incident report</a> &nbsp; <a class="more" href="https://github.com/maxyana84-lab/eks-ingress-debug-exercise" target="_blank" rel="noopener">→ manifests on GitHub</a>
+        <div class="cta"><a class="btn primary" href="eks-case/">Read the incident report</a><a class="btn" href="https://github.com/maxyana84-lab/eks-ingress-debug-exercise" target="_blank" rel="noopener">Manifests on GitHub</a></div>
       </div>
-      <details class="d big"><summary>Walk through the 4 steps</summary>
-      <ol class="steps">
-        <li style="--c:var(--bad)"><div class="k">symptom</div><h4>Cluster up, nodes missing</h4>
-          <p>The node group sat at 0/2 instances with no obvious error. <code>aws autoscaling describe-scaling-activities</code> showed the account only allowed Free Tier instance types, so <code>t3.medium</code> failed silently. Switched to <code>t3.small</code>.</p></li>
-        <li style="--c:var(--warn)"><div class="k">diagnose</div><h4>No load balancer created</h4>
-          <p>Controller logs and <code>kubectl describe ingress</code> pointed to a wrong <code>ingressClassName</code>, a legacy class annotation, broken annotation quoting, an invalid scheme value and a placeholder certificate ARN.</p></li>
-        <li style="--c:var(--accent2)"><div class="k">diagnose</div><h4>ALB up, but 503</h4>
-          <p><code>kubectl get endpoints</code> was empty: the Service selector didn't match the Deployment labels. The Service type was also wrong for the target mode.</p></li>
-        <li><div class="k">result</div><h4>All 8 fixed, verified, torn down</h4>
-          <p>HTTP→HTTPS redirect and TLS handshake verified with a certificate imported into ACM. Wrote an incident report with safeguards, then deleted every resource to keep cost at zero.</p></li>
-      </ol>
-      </details>
+      
     </div>
   </div>
 </section>
@@ -339,45 +343,34 @@
       <div class="card featured">
         <div class="badge-live"><i></i>live-tested in CI</div>
         <h3>Zero-downtime blue-green &amp; canary on Kubernetes</h3>
-        <p class="tl-line"><b class="num">0</b> failed requests out of <b class="num">2,389</b>, recorded during real releases, a rollback and a 0→100% canary on a kind cluster.</p>
-        <details class="d"><summary>how it's proven</summary><p>Every push spins up a kind cluster in GitHub Actions, runs install → failed release → release → rollback while a recorder hits the app every 50 ms, then shifts canary weight 0/10/50/100%. Helm hooks run smoke tests and drain traffic before cutover; Prometheus alert rules are unit-tested with promtool. The run publishes its own report.</p></details>
+        <p class="tl-line"><b class="num">0</b> failed requests out of <b class="num">~2,300</b> sent through the Ingress on every CI run, while the chart releases, fails, releases again and rolls back on a live kind cluster.</p>
+        <p class="proof">Every push spins up a kind cluster in GitHub Actions, runs install → failed release → release → rollback while a recorder hits the app every 50 ms, then shifts canary weight 0/10/50/100%. Helm hooks run smoke tests and drain traffic before cutover; Prometheus alert rules are unit-tested with promtool. The run publishes its own report.</p>
         <div class="foot"><div class="tags"><span class="tag">Helm</span><span class="tag">Kubernetes</span><span class="tag">NGINX canary</span><span class="tag b">kind</span><span class="tag b">promtool</span></div>
         <a class="more" href="https://maxyana84-lab.github.io/helm-kubernetes-demo/" target="_blank" rel="noopener">→ live report</a> &nbsp; <a class="more" href="https://github.com/maxyana84-lab/helm-kubernetes-demo" target="_blank" rel="noopener">→ repo</a></div>
       </div>
       <div class="card">
         <h3>EKS ALB Canary Deployment</h3>
-        <p class="tl-line">Weighted traffic splitting with ALB Ingress</p>
-        <details class="d"><summary>details</summary><p>Weighted traffic splitting between two app versions with ALB Ingress, on a cluster defined declaratively with an eksctl config checked into git.</p></details>
+        <p>Weighted traffic splitting between two app versions with ALB Ingress, on a cluster defined declaratively with an eksctl config checked into git.</p>
         <div class="foot"><div class="tags"><span class="tag">EKS</span><span class="tag">ALB Ingress</span><span class="tag b">canary</span></div>
         <a class="more" href="https://github.com/maxyana84-lab/eks-alb-canary-exercise" target="_blank" rel="noopener">→ repo</a></div>
       </div>
       <div class="card">
         <h3>Terraform: EC2 module + ALB / ASG</h3>
-        <p class="tl-line">Reusable EC2 module, load balancer, auto scaling</p>
-        <details class="d"><summary>details</summary><p>A reusable EC2 module and an Application Load Balancer with an Auto Scaling Group, built as composable Terraform.</p></details>
+        <p>A reusable EC2 module and an Application Load Balancer with an Auto Scaling Group, built as composable Terraform.</p>
         <div class="foot"><div class="tags"><span class="tag">Terraform</span><span class="tag">ALB</span><span class="tag b">Auto Scaling</span></div>
         <a class="more" href="https://github.com/maxyana84-lab/terraform-module-ec2" target="_blank" rel="noopener">→ repo</a></div>
       </div>
       <div class="card">
         <h3>Flask + MySQL CI/CD to EC2</h3>
-        <p class="tl-line">GitHub Actions, Docker and Ansible to EC2</p>
-        <details class="d"><summary>details</summary><p>On every push, GitHub Actions builds a Docker image, pushes it to Docker Hub and deploys to EC2 with Ansible and docker-compose. Solved instance replacement and database-init bugs along the way.</p></details>
+        <p>On every push, GitHub Actions builds a Docker image, pushes it to Docker Hub and deploys to EC2 with Ansible and docker-compose. Solved instance replacement and database-init bugs along the way.</p>
         <div class="foot"><div class="tags"><span class="tag">GitHub Actions</span><span class="tag">Docker</span><span class="tag">Ansible</span></div>
         <a class="more" href="https://github.com/maxyana84-lab/flask-mysql-docker-app" target="_blank" rel="noopener">→ repo</a></div>
       </div>
       <div class="card">
         <h3>Monitoring Stack</h3>
-        <p class="tl-line">Prometheus and Alertmanager alerts to Discord</p>
-        <details class="d"><summary>details</summary><p>Prometheus and Alertmanager with automated EC2 service discovery and alerts delivered to Discord.</p></details>
+        <p>Prometheus and Alertmanager with automated EC2 service discovery and alerts delivered to Discord.</p>
         <div class="foot"><div class="tags"><span class="tag">Prometheus</span><span class="tag">Alertmanager</span><span class="tag b">Node Exporter</span></div>
         <a class="more" href="https://github.com/maxyana84-lab/aws-ec2-prometheus-monitoring" target="_blank" rel="noopener">→ repo</a></div>
-      </div>
-      <div class="card">
-        <h3>This website</h3>
-        <p class="tl-line">GitHub Pages on my own domain, HTTPS</p>
-        <details class="d"><summary>details</summary><p>Static HTML served by GitHub Pages on my own domain, with HTTPS enforced and DNS at Namecheap. It first ran on AWS (S3 + CloudFront + Route 53, all Terraform, deployed from GitHub Actions over OIDC). A static site doesn't need a CDN and a paid DNS zone, so I moved it to GitHub Pages: same domain, same HTTPS, zero running cost. A GitHub Actions pipeline checks links, stamps the live commit into the footer and smoke-tests every deploy.</p></details>
-        <div class="foot"><div class="tags"><span class="tag">GitHub Pages</span><span class="tag">Custom domain</span><span class="tag">HTTPS</span><span class="tag b">GitHub Actions</span></div>
-        <a class="more" href="#pipeline">→ how it's deployed</a></div>
       </div>
     </div>
     <details class="d big"><summary>More labs (10)</summary>
@@ -432,7 +425,7 @@
 <section id="pipeline">
   <div class="wrap">
     <h2>how this site is deployed</h2>
-    <p class="sub">Every change is a git push — no manual uploads, no servers to patch.</p>
+    <p class="sub">Every change is a git push — no manual uploads, no servers to patch. The site began on AWS in Terraform; a static page doesn't need a CDN and a paid DNS zone, so it now runs on GitHub Pages for $0.</p>
 <details class="d big"><summary>git push → GitHub Actions → GitHub Pages</summary>
 <div class="how"><span class="k">git push</span> main
   └─ <span class="v">GitHub Actions</span>
@@ -461,7 +454,7 @@
           <a class="btn" href="https://github.com/maxyana84-lab" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
-      <button class="copy" type="button" id="copy" data-email="maxyana84@gmail.com" aria-label="Copy email address">maxyana84@gmail.com ⧉</button>
+      <button class="copy" type="button" id="copy" data-email="maxyana84@gmail.com" aria-label="Copy maxyana84@gmail.com"><span class="lbl" aria-live="polite">maxyana84@gmail.com</span> <span aria-hidden="true">⧉</span></button>
     </div>
   </div>
 </section>
@@ -488,14 +481,15 @@
     document.getElementById("cv").href = "#contact";
   } else {
     copy.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(email); copy.textContent = "copied ✓"; }
-      catch (e) { copy.textContent = email; }
-      setTimeout(() => { copy.textContent = email + " ⧉"; }, 1800);
+      const lbl = copy.querySelector(".lbl");
+      try { await navigator.clipboard.writeText(email); lbl.textContent = "copied ✓"; }
+      catch (e) { lbl.textContent = email; }
+      setTimeout(() => { lbl.textContent = email; }, 1800);
     });
   }
 
   // Typed terminal commands
-  const cmds = ["terraform apply -auto-approve", "helm upgrade web ./chart --atomic", "kubectl get pods -A", "git push origin main"];
+  const cmds = ["terraform plan", "helm upgrade --atomic", "kubectl get pods -A", "git push origin main"];
   const el = document.getElementById("cmd");
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = cmds[0]; }
   else {

@@ -4,18 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>404 — maxshefter-lab</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d1117'/%3E%3Ctext x='5' y='22' font-family='monospace' font-size='16' fill='%2334d399'%3E%3E_%3C/text%3E%3C/svg%3E">
 <style>
-  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0f14;color:#d7dee8;
-       font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
-  .box{padding:24px;max-width:520px}
-  .p{color:#34d399} .e{color:#f87171} a{color:#60a5fa}
+  :root{--bg:#0b0f14;--panel:#11171f;--line:#1f2a36;--text:#d7dee8;--muted:#8b98a9;--accent:#34d399;--accent2:#60a5fa;--bad:#f87171;
+        --mono:ui-monospace,"SF Mono","JetBrains Mono","Cascadia Code",Menlo,Consolas,monospace}
+  @media (prefers-color-scheme: light){:root{--bg:#f6f7f9;--panel:#fff;--line:#dde3ea;--text:#121820;--muted:#566273;--accent:#047857;--accent2:#1d5fd1;--bad:#c53030}}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--text);font:15px/1.7 var(--mono);padding:20px}
+  .term{width:min(560px,100%);background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .bar{display:flex;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line)}
+  .bar i{width:11px;height:11px;border-radius:50%}.bar i:nth-child(1){background:#f87171}.bar i:nth-child(2){background:#fbbf24}.bar i:nth-child(3){background:#34d399}
+  .body{padding:22px 22px 24px;overflow-wrap:anywhere}
+  .p{color:var(--accent)} .e{color:var(--bad)} .m{color:var(--muted)}
+  a{color:var(--accent2);text-decoration:none;display:inline-flex;align-items:center;min-height:44px} a:hover{text-decoration:underline}
+  ul{list-style:none;margin-top:6px}
 </style>
 </head>
 <body>
-  <div class="box">
-    <div><span class="p">max@lab:~$</span> curl -I $REQUEST_URI</div>
-    <div class="e">HTTP/2 404 — page not found</div>
-    <p><span class="p">max@lab:~$</span> cd <a href="/">~</a></p>
+  <div class="term">
+    <div class="bar"><i></i><i></i><i></i></div>
+    <div class="body">
+      <div><span class="p">max@lab:~$</span> curl -I <span id="path">this page</span></div>
+      <div class="e">HTTP/2 404 — page not found</div>
+      <p class="m" style="margin-top:12px"># try one of these instead:</p>
+      <ul>
+        <li><span class="p">$</span> cd <a href="/">~ (home)</a></li>
+        <li><span class="p">$</span> open <a href="/eks-case/">eks-case/</a></li>
+        <li><span class="p">$</span> mail <a href="/#contact">contact</a></li>
+      </ul>
+    </div>
   </div>
+  <script>document.getElementById("path").textContent = location.pathname;</script>
 </body>
 </html>

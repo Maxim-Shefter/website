@@ -514,13 +514,13 @@
 }
 </script>
 <script>
-// Visit notification: sends the referrer and the ?ref= tag to the Cloudflare Worker
+// Visit notification: sends the referrer, the ?ref= tag and the page path to the Cloudflare Worker (worker/worker.js)
 (function () {
   try {
     var from = "";
     try { from = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) {}
     var ref = new URLSearchParams(location.search).get("ref") || "";
-    navigator.sendBeacon("https://purple-sound-80e5.maxyana84.workers.dev/", JSON.stringify({ ref: ref, from: from }));
+    navigator.sendBeacon("https://purple-sound-80e5.maxyana84.workers.dev/", JSON.stringify({ ref: ref, from: from, page: location.pathname, auto: navigator.webdriver === true }));
   } catch (e) {}
 })();
 </script>

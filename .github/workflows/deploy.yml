@@ -26,6 +26,12 @@ jobs:
       - name: Stamp build info into the footer
         run: python3 .github/scripts/stamp_build.py
 
+      - name: Test the visit bot
+        run: node --test worker/worker.test.mjs
+
+      - name: Keep the bot source out of the published site
+        run: rm -rf worker
+
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

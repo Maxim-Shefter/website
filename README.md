@@ -12,7 +12,7 @@ GitHub Pages on a custom domain and deployed by GitHub Actions on every push to 
 | `404.html` | Custom not-found page |
 | `CNAME` | Custom domain for GitHub Pages |
 | `robots.txt`, `sitemap.xml` | Crawling and indexing |
-| `og.png`, `photo.jpg` | Link-preview image and profile photo |
+| `og.png`, `og-eks.png`, `photo.jpg` | Link-preview images and profile photo |
 | `worker/worker.js` | Cloudflare Worker behind the Telegram visit bot; `worker/worker.test.mjs` holds its tests |
 | `.github/workflows/deploy.yml` | Build and deploy pipeline |
 | `.github/scripts/check_anchors.py` | Fails the build if an `href="#..."` in `index.html` points at a missing `id` |

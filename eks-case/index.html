@@ -11,7 +11,10 @@
 <meta property="og:url" content="https://maxshefter-lab.online/eks-case/">
 <meta property="og:title" content="EKS Ingress Incident Report — 8 faults found and fixed">
 <meta property="og:description" content="Broken Ingress, Services and annotations behind the AWS Load Balancer Controller: symptoms, diagnosis, fixes and safeguards.">
-<meta property="og:image" content="https://maxshefter-lab.online/og.png">
+<meta property="og:image" content="https://maxshefter-lab.online/og-eks.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="EKS Ingress incident report: 8 faults found and fixed">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d1117'/%3E%3Ctext x='5' y='22' font-family='monospace' font-size='16' fill='%2334d399'%3E%3E_%3C/text%3E%3C/svg%3E">
 <style>
@@ -106,7 +109,7 @@
     <div class="meta">
       <div><b>8 + 1</b><span>faults found (+1 infra)</span></div>
       <div><b>3</b><span>fault classes</span></div>
-      <div><b>HTTP 301 → 200</b><span>redirect + TLS verified</span></div>
+      <div><b>HTTP 301 → 200</b><span>redirect + HTTPS serving</span></div>
       <div><b>$0</b><span>left running after teardown</span></div>
     </div>
   </div>
@@ -184,14 +187,14 @@
 <section>
   <div class="wrap">
     <h2>verification</h2>
-<pre><span class="c">$ curl -v http://&lt;alb-dns&gt;/ -H "Host: store.example.com"</span>
+<pre tabindex="0" role="region" aria-label="curl output"><span class="c">$ curl -v http://&lt;alb-dns&gt;/ -H "Host: store.example.com"</span>
 &lt; HTTP/1.1 <span class="ok">301 Moved Permanently</span>
 &lt; Location: https://store.example.com:443/
 
 <span class="c">$ curl -vk https://&lt;alb-dns&gt;/ -H "Host: store.example.com"</span>
 &lt; HTTP/2 <span class="ok">200</span>
 &lt;title&gt;Welcome to nginx!&lt;/title&gt;</pre>
-    <p style="margin-top:12px">HTTP redirects to HTTPS as designed, and HTTPS serves the frontend through a verified TLS handshake against the ACM-imported certificate.</p>
+    <p style="margin-top:12px">HTTP redirects to HTTPS as designed, and the ALB terminates TLS with the ACM-imported certificate and serves the frontend. The certificate is self-signed for a test host name, so <code>-k</code> skips trust validation here; production would use an ACM-issued certificate for a real domain.</p>
   </div>
 </section>
 

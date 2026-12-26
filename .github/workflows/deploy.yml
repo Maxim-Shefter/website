@@ -29,8 +29,8 @@ jobs:
       - name: Test the visit bot
         run: node --test worker/worker.test.mjs
 
-      - name: Keep the bot source out of the published site
-        run: rm -rf worker
+      - name: Keep the bot source and Claude skills out of the published site
+        run: rm -rf worker .claude
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

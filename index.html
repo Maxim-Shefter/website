@@ -28,7 +28,7 @@
   "image": "https://maxshefter-lab.online/photo.jpg",
   "address": { "@type": "PostalAddress", "addressCountry": "IL" },
   "sameAs": [
-    "https://github.com/maxyana84-lab",
+    "https://github.com/Maxim-Shefter",
     "https://www.linkedin.com/in/maxim-shefter/"
   ],
   "knowsAbout": ["AWS", "Terraform", "Kubernetes", "Amazon EKS", "Docker", "GitHub Actions", "Ansible", "Jenkins", "Python", "Bash", "Linux"]
@@ -271,7 +271,7 @@
         </div>
         <div class="cta">
           <a class="btn primary" href="eks-case/">Read the case study</a>
-          <a class="btn" href="https://github.com/maxyana84-lab" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://github.com/Maxim-Shefter" target="_blank" rel="noopener">GitHub</a>
           <a class="btn" href="https://www.linkedin.com/in/maxim-shefter/" target="_blank" rel="noopener">LinkedIn</a>
           <a class="btn" id="cv" href="mailto:maxyana84@gmail.com?subject=CV%20request%20%E2%80%94%20Maxim%20Shefter">Request CV</a>
         </div>
@@ -281,7 +281,7 @@
         <a href="#experience"><b>10+ yrs</b><span>production &amp; IT operations</span></a>
         <a href="#experience"><b>~100 kiosks</b><span>owned in production at Balamuth</span></a>
         <a href="eks-case/"><b>8 / 8</b><span>EKS faults fixed live</span></a>
-        <a href="https://maxyana84-lab.github.io/helm-kubernetes-demo/" target="_blank" rel="noopener"><b>0 failed</b><span>requests in Helm releases</span></a>
+        <a href="https://maxim-shefter.github.io/helm-kubernetes-demo/" target="_blank" rel="noopener"><b>0 failed</b><span>requests in Helm releases</span></a>
       </div>
     </div>
   </div>
@@ -328,7 +328,7 @@
         <p>A store app behind the AWS Load Balancer Controller, with Ingress, Service and Deployment manifests broken on purpose. No ALB, 503s, failing HTTPS.</p>
         <p><b style="color:var(--text)">Result:</b> all 8 faults found from logs, events and APIs, HTTPS verified end to end, every resource torn down to keep cost at zero.</p>
                 <div class="tags"><span class="tag">EKS</span><span class="tag">ALB Controller</span><span class="tag">ACM</span><span class="tag b">eksctl</span><span class="tag b">kubectl</span></div>
-        <div class="cta"><a class="btn primary" href="eks-case/">Read the incident report</a><a class="btn" href="https://github.com/maxyana84-lab/eks-ingress-debug-exercise" target="_blank" rel="noopener">Manifests on GitHub</a></div>
+        <div class="cta"><a class="btn primary" href="eks-case/">Read the incident report</a><a class="btn" href="https://github.com/Maxim-Shefter/eks-ingress-debug-exercise" target="_blank" rel="noopener">Manifests on GitHub</a></div>
       </div>
       
     </div>
@@ -346,48 +346,48 @@
         <p class="tl-line"><b class="num">0</b> failed requests out of <b class="num">~2,300</b> sent through the Ingress on every CI run, while the chart releases, fails, releases again and rolls back on a live kind cluster.</p>
         <p class="proof">Every push spins up a kind cluster in GitHub Actions, runs install → failed release → release → rollback while a recorder hits the app every 50 ms, then shifts canary weight 0/10/50/100%. Helm hooks run smoke tests and drain traffic before cutover; Prometheus alert rules are unit-tested with promtool. The run publishes its own report.</p>
         <div class="foot"><div class="tags"><span class="tag">Helm</span><span class="tag">Kubernetes</span><span class="tag">NGINX canary</span><span class="tag b">kind</span><span class="tag b">promtool</span></div>
-        <a class="more" href="https://maxyana84-lab.github.io/helm-kubernetes-demo/" target="_blank" rel="noopener">→ live report</a> &nbsp; <a class="more" href="https://github.com/maxyana84-lab/helm-kubernetes-demo" target="_blank" rel="noopener">→ repo</a></div>
+        <a class="more" href="https://maxim-shefter.github.io/helm-kubernetes-demo/" target="_blank" rel="noopener">→ live report</a> &nbsp; <a class="more" href="https://github.com/Maxim-Shefter/helm-kubernetes-demo" target="_blank" rel="noopener">→ repo</a></div>
       </div>
       <div class="card">
         <h3>EKS ALB Canary Deployment</h3>
         <p>Weighted traffic splitting between two app versions with ALB Ingress, on a cluster defined declaratively with an eksctl config checked into git.</p>
         <div class="foot"><div class="tags"><span class="tag">EKS</span><span class="tag">ALB Ingress</span><span class="tag b">canary</span></div>
-        <a class="more" href="https://github.com/maxyana84-lab/eks-alb-canary-exercise" target="_blank" rel="noopener">→ repo</a></div>
+        <a class="more" href="https://github.com/Maxim-Shefter/eks-alb-canary-exercise" target="_blank" rel="noopener">→ repo</a></div>
       </div>
       <div class="card">
         <h3>Terraform: EC2 module + ALB / ASG</h3>
         <p>A reusable EC2 module and an Application Load Balancer with an Auto Scaling Group, built as composable Terraform.</p>
         <div class="foot"><div class="tags"><span class="tag">Terraform</span><span class="tag">ALB</span><span class="tag b">Auto Scaling</span></div>
-        <a class="more" href="https://github.com/maxyana84-lab/terraform-module-ec2" target="_blank" rel="noopener">→ repo</a></div>
+        <a class="more" href="https://github.com/Maxim-Shefter/terraform-module-ec2" target="_blank" rel="noopener">→ repo</a></div>
       </div>
       <div class="card">
         <h3>Flask + MySQL CI/CD to EC2</h3>
         <p>On every push, GitHub Actions builds a Docker image, pushes it to Docker Hub and deploys to EC2 with Ansible and docker-compose. Solved instance replacement and database-init bugs along the way.</p>
         <div class="foot"><div class="tags"><span class="tag">GitHub Actions</span><span class="tag">Docker</span><span class="tag">Ansible</span></div>
-        <a class="more" href="https://github.com/maxyana84-lab/flask-mysql-docker-app" target="_blank" rel="noopener">→ repo</a></div>
+        <a class="more" href="https://github.com/Maxim-Shefter/flask-mysql-docker-app" target="_blank" rel="noopener">→ repo</a></div>
       </div>
       <div class="card">
         <h3>Monitoring Stack</h3>
         <p>Prometheus and Alertmanager with automated EC2 service discovery and alerts delivered to Discord.</p>
         <div class="foot"><div class="tags"><span class="tag">Prometheus</span><span class="tag">Alertmanager</span><span class="tag b">Node Exporter</span></div>
-        <a class="more" href="https://github.com/maxyana84-lab/aws-ec2-prometheus-monitoring" target="_blank" rel="noopener">→ repo</a></div>
+        <a class="more" href="https://github.com/Maxim-Shefter/aws-ec2-prometheus-monitoring" target="_blank" rel="noopener">→ repo</a></div>
       </div>
     </div>
     <details class="d big"><summary>More labs (10)</summary>
     <ul class="labs">
-      <li><a href="https://github.com/maxyana84-lab/flask-react-app" target="_blank" rel="noopener">Jenkins + Ansible pipeline</a><span>Parameterized Jenkinsfile: checkout, build, push, Ansible deploy · Flask + React behind Nginx</span></li>
-      <li><a href="https://github.com/maxyana84-lab/aws-vpc-peering-lab" target="_blank" rel="noopener">AWS networking lab</a><span>Two-tier VPC, public/private subnets, bastion host, VPC peering</span></li>
-      <li><a href="https://github.com/maxyana84-lab/aws-cloud-infrastructure-lab" target="_blank" rel="noopener">Multi-AZ infrastructure</a><span>Multi-AZ VPC with ALBs, EC2 and shared EFS storage</span></li>
-      <li><a href="https://github.com/maxyana84-lab/aws-alb-automation-cli" target="_blank" rel="noopener">AWS CLI automation</a><span>ALB with path-based routing, deployed with AWS CLI and Bash</span></li>
-      <li><a href="https://github.com/maxyana84-lab/aws-rds-postgresql-setup" target="_blank" rel="noopener">RDS PostgreSQL</a><span>Deployment, networking and a troubleshooting guide</span></li>
-      <li><a href="https://github.com/maxyana84-lab/aws-alb-asg-terraform" target="_blank" rel="noopener">ALB + ASG with Terraform</a><span>Highly available, multi-AZ web tier: Application Load Balancer and Auto Scaling Group</span></li>
-      <li><a href="https://github.com/maxyana84-lab/webz-devops-task" target="_blank" rel="noopener">HA cluster with floating IP</a><span>Pacemaker / Corosync cluster with Apache2 and a Jenkins health check</span></li>
-      <li><a href="https://github.com/maxyana84-lab/ops-bot" target="_blank" rel="noopener">ops-bot</a><span>Telegram bot for infrastructure alerts, with Alertmanager webhooks and health checks</span></li>
-      <li><a href="https://github.com/maxyana84-lab/job-bot" target="_blank" rel="noopener">job-bot</a><span>Telegram bot that sends a daily digest of DevOps / SRE job listings in Israel</span></li>
-      <li><a href="https://github.com/maxyana84-lab/flask-discord-bot" target="_blank" rel="noopener">flask-discord-bot</a><span>Discord bot with a Flask backend for task automation and status monitoring</span></li>
+      <li><a href="https://github.com/Maxim-Shefter/flask-react-app" target="_blank" rel="noopener">Jenkins + Ansible pipeline</a><span>Parameterized Jenkinsfile: checkout, build, push, Ansible deploy · Flask + React behind Nginx</span></li>
+      <li><a href="https://github.com/Maxim-Shefter/aws-vpc-peering-lab" target="_blank" rel="noopener">AWS networking lab</a><span>Two-tier VPC, public/private subnets, bastion host, VPC peering</span></li>
+      <li><a href="https://github.com/Maxim-Shefter/aws-cloud-infrastructure-lab" target="_blank" rel="noopener">Multi-AZ infrastructure</a><span>Multi-AZ VPC with ALBs, EC2 and shared EFS storage</span></li>
+      <li><a href="https://github.com/Maxim-Shefter/aws-alb-automation-cli" target="_blank" rel="noopener">AWS CLI automation</a><span>ALB with path-based routing, deployed with AWS CLI and Bash</span></li>
+      <li><a href="https://github.com/Maxim-Shefter/aws-rds-postgresql-setup" target="_blank" rel="noopener">RDS PostgreSQL</a><span>Deployment, networking and a troubleshooting guide</span></li>
+      <li><a href="https://github.com/Maxim-Shefter/aws-alb-asg-terraform" target="_blank" rel="noopener">ALB + ASG with Terraform</a><span>Highly available, multi-AZ web tier: Application Load Balancer and Auto Scaling Group</span></li>
+      <li><a href="https://github.com/Maxim-Shefter/webz-devops-task" target="_blank" rel="noopener">HA cluster with floating IP</a><span>Pacemaker / Corosync cluster with Apache2 and a Jenkins health check</span></li>
+      <li><a href="https://github.com/Maxim-Shefter/ops-bot" target="_blank" rel="noopener">ops-bot</a><span>Telegram bot for infrastructure alerts, with Alertmanager webhooks and health checks</span></li>
+      <li><a href="https://github.com/Maxim-Shefter/job-bot" target="_blank" rel="noopener">job-bot</a><span>Telegram bot that sends a daily digest of DevOps / SRE job listings in Israel</span></li>
+      <li><a href="https://github.com/Maxim-Shefter/flask-discord-bot" target="_blank" rel="noopener">flask-discord-bot</a><span>Discord bot with a Flask backend for task automation and status monitoring</span></li>
     </ul>
     </details>
-    <a class="more" href="https://github.com/maxyana84-lab?tab=repositories" target="_blank" rel="noopener">→ browse all 30 repositories on GitHub</a>
+    <a class="more" href="https://github.com/Maxim-Shefter?tab=repositories" target="_blank" rel="noopener">→ browse all 30 repositories on GitHub</a>
   </div>
 </section>
 
@@ -451,7 +451,7 @@
         <div class="cta">
           <a class="btn primary" id="mail" href="mailto:maxyana84@gmail.com">Email me</a>
           <a class="btn" href="https://www.linkedin.com/in/maxim-shefter/" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="btn" href="https://github.com/maxyana84-lab" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://github.com/Maxim-Shefter" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
       <button class="copy" type="button" id="copy" data-email="maxyana84@gmail.com" aria-label="Copy maxyana84@gmail.com"><span class="lbl" aria-live="polite">maxyana84@gmail.com</span> <span aria-hidden="true">⧉</span></button>

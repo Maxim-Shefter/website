@@ -60,5 +60,5 @@ editor and press Deploy. It needs the KV binding `VISITS` and the variables `BOT
 ## Hosting history
 
 The site used to run on S3 + CloudFront, fully in Terraform and deployed over OIDC —
-that setup is kept in [maxshefter-lab-site](https://github.com/maxyana84-lab/maxshefter-lab-site).
+that setup is kept in [maxshefter-lab-site](https://github.com/Maxim-Shefter/maxshefter-lab-site).
 It now lives on GitHub Pages.
